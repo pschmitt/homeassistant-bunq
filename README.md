@@ -26,3 +26,22 @@ The badge does not imply a public catalog listing.
 1. Add **bunq** under **Settings → Devices & services → Add integration**.
 2. Complete the OAuth2 setup for your bunq account.
 3. Inspect your account balance and transaction sensors.
+
+## Nix
+
+The flake packages the integration for NixOS. Add it to
+`services.home-assistant.customComponents`:
+
+```nix
+{
+  inputs.bunq.url = "github:pschmitt/homeassistant-bunq/main";
+
+  # in a NixOS module
+  services.home-assistant.customComponents = [
+    inputs.bunq.packages.${pkgs.stdenv.hostPlatform.system}.bunq
+  ];
+}
+```
+
+Or apply `inputs.bunq.overlays.default` and use
+`pkgs.home-assistant-custom-components.bunq`.

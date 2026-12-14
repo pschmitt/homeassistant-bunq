@@ -1,2 +1,3 @@
 .DS_Store
 custom_components/bunq/__pycache__
+/result
