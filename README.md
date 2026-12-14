@@ -35,3 +35,22 @@ from the old API-key integration.
 | [OAuth setup](docs/setup.md) | Developer-app credentials and upgrade guidance |
 | [Transactions](docs/transactions.md) | Sensor transactions and an example dashboard card |
 | [Changelog](CHANGELOG.md) | Release history |
+
+## Nix
+
+The flake packages the integration for NixOS. Add it to
+`services.home-assistant.customComponents`:
+
+```nix
+{
+  inputs.bunq.url = "github:pschmitt/homeassistant-bunq";
+
+  # in a NixOS module
+  services.home-assistant.customComponents = [
+    inputs.bunq.packages.${pkgs.stdenv.hostPlatform.system}.bunq
+  ];
+}
+```
+
+Or apply `inputs.bunq.overlays.default` and use
+`pkgs.home-assistant-custom-components.bunq`.
